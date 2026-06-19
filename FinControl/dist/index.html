@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinControl</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-fundo font-inter min-h-screen">
+
+    <header class="bg-white border-b border-tracado sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div
+                    class="bg-principal text-white p-2 rounded-lg flex items-center justify-center font-bold text-xl w-10 h-10">
+                    F
+                </div>
+                <span class="text-xl font-bold text-black">FinControl</span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-1 lg:gap-6 text-texto-secundario font-medium">
+                <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-hover transition">
+                    <i data-lucide="home" class="w-5 h-5"></i> Início
+                </a>
+
+                <a href="#"
+                    class="flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-[#3B82F6] bg-fundo-menu font-semibold transition">
+                    <i data-lucide="shopping-cart" class="w-5 h-5 text-principal"></i> <span class="text-principal">Nova
+                        compra</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-hover transition">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i> Padrões
+                </a>
+                <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-hover transition">
+                    <i data-lucide="sliders" class="w-5 h-5"></i> Limites
+                </a>
+                <a href="#" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-hover transition">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i> Alertas
+                </a>
+            </nav>
+
+            <button class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+                <i data-lucide="menu" class="w-6 h-6 text-texto-secundario"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+
+            <div class="lg:col-span-2 space-y-6">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-black flex items-center gap-3">
+                        <i data-lucide="shopping-cart" class="w-8 h-8 text-principal"></i>
+                        Registrar Nova compra
+                    </h1>
+                    <p class="text-sm text-texto mt-1">Informe os detalhes da compra para análise de impacto no seu
+                        orçamento</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-tracado p-6 md:p-8 space-y-6">
+                    <form class="space-y-5" onsubmit="event.preventDefault();">
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-black flex items-center gap-2">
+                                <i data-lucide="tag" class="w-4 h-4 text-blue-500"></i> Nome do item ou do serviço
+                            </label>
+                            <input type="text" placeholder="Ex.: Tênis esportivo, Assinatura de Streaming..."
+                                class="w-full px-4 py-3 bg-placeholder border border-tracado rounded-xl focus:outline-none focus:ring-2 focus:ring-principal/20 focus:border-principal transition text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-black">Categoria</label>
+                                <select
+                                    class="w-full px-4 py-3 bg-placeholder border border-tracado rounded-xl focus:outline-none focus:ring-2 focus:ring-principal/20 focus:border-principal transition text-sm text-gray-500 appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2229%22%20height%3D%2229%22%20viewBox%3D%220%200%2029%2029%22%3E%3Cpath%20fill%3D%22%236c757d%22%20d%3D%22M23.005%2010.233a.437.437%200%200%200-.312-.128H6.307a.437.437%200%200%200-.312.748l8.349%208.349a.437.437%200%200%200%20.613%200l8.349-8.349a.438.438%200%200%200%200-.622z%22%2F%3E%3C%2Fsvg%3E')] bg-[length:14px] bg-[right_16px_center] bg-no-repeat">
+                                    <option>Selecione a categoria</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-black">Valor da compra</label>
+                                <input type="text" placeholder="R$ 0,00"
+                                    class="w-full px-4 py-3 bg-placeholder border border-tracado rounded-xl focus:outline-none focus:ring-2 focus:ring-principal/20 focus:border-principal transition text-sm text-black">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-black flex items-center gap-2">
+                                    <i data-lucide="credit-card" class="w-4 h-4 text-principal"></i> Forma de pagamento
+                                </label>
+                                <select
+                                    class="w-full px-4 py-3 bg-placeholder border border-tracado rounded-xl focus:outline-none focus:ring-2 focus:ring-principal/20 focus:border-principal transition text-sm text-gray-500 appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2229%22%20height%3D%2229%22%20viewBox%3D%220%200%2029%2029%22%3E%3Cpath%20fill%3D%22%236c757d%22%20d%3D%22M23.005%2010.233a.437.437%200%200%200-.312-.128H6.307a.437.437%200%200%200-.312.748l8.349%208.349a.437.437%200%200%200%20.613%200l8.349-8.349a.438.438%200%200%200%200-.622z%22%2F%3E%3C%2Fsvg%3E')] bg-[length:14px] bg-[right_16px_center] bg-no-repeat">
+                                    <option>Selecione</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-black flex items-center gap-2">
+                                    <i data-lucide="calendar" class="w-4 h-4 text-principal"></i> Data da compra
+                                </label>
+                                <input type="text" placeholder="dd/mm/aaaa"
+                                    class="w-full px-4 py-3 bg-placeholder border border-tracado rounded-xl focus:outline-none focus:ring-2 focus:ring-principal/20 focus:border-principal transition text-sm text-black">
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="text-sm font-medium text-black">Essa compra é realmente necessária?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+
+                                <label
+                                    class="relative flex items-center justify-center gap-2 px-4 py-3 bg-placeholder border border-tracado rounded-xl cursor-pointer text-sm font-medium text-texto-secundario transition hover:bg-hover has-[:checked]:border-principal has-[:checked]:bg-fundo-menu has-[:checked]:text-principal">
+                                    <input type="radio" name="necessidade" value="essencial" class="sr-only peer"
+                                        checked>
+                                    <span
+                                        class="w-3 h-3 rounded-full bg-texto-secundario transition-colors peer-checked:bg-principal"></span>
+                                    Essencial
+                                </label>
+
+                                <label
+                                    class="relative flex items-center justify-center gap-2 px-4 py-3 bg-placeholder border border-tracado rounded-xl cursor-pointer text-sm font-medium text-texto-secundario transition hover:bg-hover has-[:checked]:border-principal has-[:checked]:bg-fundo-menu has-[:checked]:text-principal">
+                                    <input type="radio" name="necessidade" value="util" class="sr-only peer">
+                                    <span
+                                        class="w-3 h-3 rounded-full bg-texto-secundario transition-colors peer-checked:bg-principal"></span>
+                                    Útil
+                                </label>
+
+                                <label
+                                    class="relative flex items-center justify-center gap-2 px-4 py-3 bg-placeholder border border-tracado rounded-xl cursor-pointer text-sm font-medium text-texto-secundario transition hover:bg-hover has-[:checked]:border-principal has-[:checked]:bg-fundo-menu has-[:checked]:text-principal">
+                                    <input type="radio" name="necessidade" value="desejo" class="sr-only peer">
+                                    <span
+                                        class="w-3 h-3 rounded-full bg-texto-secundario transition-colors peer-checked:bg-principal"></span>
+                                    Desejo
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-black">Observações adicionais</label>
+                            <textarea rows="4" placeholder="Ex.: Vi uma promoção, estava procurando a tempos...."
+                                class="w-full px-4 py-3 bg-placeholder border border-tracado rounded-xl focus:outline-none focus:ring-2 focus:ring-principal/20 focus:border-principal transition text-sm resize-none"></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="flex flex-col-reverse sm:flex-row items-center gap-4 pt-2">
+                    <button
+                        class="w-full sm:w-auto px-8 py-3 bg-transparent border-2 border-tracado text-texto-secundario font-semibold rounded-xl hover:bg-[#f5f7f7] transition text-center">
+                        Cancelar
+                    </button>
+                    <button
+                        class="w-full sm:flex-1 px-8 py-3 bg-[#3B82F6] text-white font-semibold rounded-xl hover:bg-[#1d4ed8] 0 transition shadow-sm text-center">
+                        Analisar compra
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-tracado p-6 space-y-6">
+                <h2 class="text-lg font-bold text-black">Análise Rápida</h2>
+
+                <hr class="border-tracado">
+
+                <div class="bg-fundo border border-tracado-azul rounded-2xl p-4 space-y-1">
+                    <span class="text-xs font-semibold text-texto-azul">Média da categoria</span>
+                    <div class="text-2xl font-bold text-texto">R$320,00</div>
+                    <span class="text-xs text-texto-secundario block">Baseado nos últimos meses</span>
+                </div>
+
+                <div class="bg-fundo-verde border border-tracado-verde rounded-2xl p-4 space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-semibold text-texto-verde">Orçamento disponível</span>
+                        <i data-lucide="trending-up" class="w-4 h-4 text-texto-secundario"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-texto">R$1.850,00</div>
+                    <div class="w-full bg-fundo-barra-verde rounded-full h-2.5">
+                        <div class="bg-tracado-verde h-2.5 rounded-full" style="width: 60%"></div>
+                    </div>
+                    <span class="text-xs text-texto-secundario font-medium block">60% do orçamento mensal restante</span>
+                </div>
+
+                <div class="bg-fundo-laranja border border-tracado-laranja rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-texto-laranja">
+                        <i data-lucide="info" class="w-4 h-4"></i> Histórico da Categoria
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs text-texto-secundario block">Última compra</span>
+                            <span class="text-xs text-texto-secundario">Há 12 dias</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-sm font-bold text-texto block">R$280,00</span>
+                            <i data-lucide="trending-down" class="w-4 h-4 text-texto-laranja inline-block"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-placeholder border border-tracado rounded-2xl p-4 space-y-3">
+                    <span class="text-xs font-bold text-texto block">Previsão de impacto</span>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-texto-secundario">Total gasto na categoria</span>
+                            <span class="font-semibold text-texto">R$0,00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Limite da categoria</span>
+                            <span class="font-semibold text-texto">R$500,00</span>
+                        </div>
+                        <div class="flex justify-between border-t border-tracado pt-2">
+                            <span class="text-texto-secundario">Restante após a compra</span>
+                            <span class="font-bold text-texto-verde">R$500,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-fundo-verde border border-tracado-verde rounded-xl py-3 px-4 flex items-center justify-center gap-2 text-xs font-semibold text-texto-verde">
+                    <i data-lucide="check" class="w-4 h-4 text-texto-verde"></i>
+                    Esta compra está dentro do seu padrão de consumo
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

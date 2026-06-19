@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --font-inter: "Inter", sans-serif;
+    --color-fundo: #EFF6FF;
+    --color-texto: #0F172A;
+    --color-tracado: #E2E8F0;
+    --color-principal: #3B82F6;
+    --color-fundo-menu: #EFF6FF;
+    --color-texto-secundario: #64748B;
+    --color-hover: #f5f7f7;
+    --color-placeholder: #F8FAFC;
+    --color-texto-placeholder: #94A3B8;
+    --color-selecao: #e2e9e4;
+    --color-principal-700: #1d4ed8;
+    --color-tracado-azul: #BFDBFE;
+    --color-tracado-verde: #10B981;
+    --color-fundo-barra-verde: #DCFCE7;
+    --color-fundo-verde: #F0FDF4;
+    --color-tracado-laranja: #FDE68A;
+    --color-fundo-laranja: #FEF3C7;
+    --color-texto-azul: #1E40AF;
+    --color-texto-verde: #15803D;
+    --color-texto-laranja: #92400E;
+}
